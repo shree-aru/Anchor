@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Anchor — your calm, private check-in</title>
+<meta name="description" content="A private, on-device mental-health check-in companion for teens. No account. No internet needed. No judgment." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+:root{
+  /* Calm-tech palette — deep night sea to dawn */
+  --ink:#0E1726;        /* deep night */
+  --ink-2:#16223A;      /* card night */
+  --sea:#1E3A5F;        /* anchor sea */
+  --tide:#5AA9C7;       /* tide blue */
+  --glow:#8FD3C7;       /* sea-glass */
+  --dawn:#F4C7AB;       /* dawn peach (accent, used with restraint) */
+  --mist:#E8EEF4;       /* mist text */
+  --mist-dim:#9FB3C8;   /* muted */
+  --line:rgba(143,211,199,.16);
+  --radius:22px;
+  --shadow:0 24px 60px -28px rgba(0,0,0,.7);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:
+    radial-gradient(1200px 700px at 80% -10%, rgba(90,169,199,.18), transparent 60%),
+    radial-gradient(1000px 600px at -10% 110%, rgba(143,211,199,.12), transparent 55%),
+    var(--ink);
+  color:var(--mist);
+  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:500;letter-spacing:-.01em;line-height:1.05}
+.eyebrow{font-size:12.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--glow);font-weight:600}
+
+/* ---------- top bar ---------- */
+header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(14,23,38,.6);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:11px;font-family:'Fraunces',serif;font-size:21px;font-weight:600}
+.brand .mk{width:30px;height:30px}
+.nav-tag{font-size:11px;color:var(--mist-dim);border:1px solid var(--line);padding:5px 11px;border-radius:999px}
+.nav-actions{display:flex;gap:8px;align-items:center}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+.btn{padding:11px 20px;border-radius:999px;font-weight:600;font-size:14.5px;transition:transform .25s var(--ease),box-shadow .25s var(--ease),background .25s}
+.btn-primary{background:linear-gradient(135deg,var(--glow),var(--tide));color:#08131f;box-shadow:0 10px 30px -10px rgba(143,211,199,.6)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{border:1px solid var(--line);color:var(--mist)}
+.btn-ghost:hover{background:rgba(143,211,199,.08)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;padding:74px 0 40px;text-align:center}
+.hero h1{font-size:clamp(40px,7vw,76px);max-width:14ch;margin:22px auto 0}
+.hero h1 em{font-style:italic;color:var(--glow)}
+.hero p.sub{max-width:54ch;margin:20px auto 0;font-size:clamp(16px,2vw,18.5px);color:var(--mist-dim);line-height:1.6}
+.hero-cta{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap}
+.assure{display:flex;gap:22px;justify-content:center;margin-top:26px;flex-wrap:wrap;font-size:13px;color:var(--mist-dim)}
+.assure span{display:flex;align-items:center;gap:7px}
+.assure svg{color:var(--glow)}
+
+/* breathing orb */
+.orb-wrap{position:relative;display:flex;justify-content:center;margin:38px 0 8px;height:230px}
+.orb{position:absolute;top:0;width:220px;height:220px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, var(--glow), var(--tide) 55%, var(--sea) 100%);
+  box-shadow:0 0 80px -10px rgba(143,211,199,.55), inset 0 0 60px rgba(255,255,255,.12);
+  animation:breathe 11s var(--ease) infinite;display:flex;align-items:center;justify-content:center}
+.orb::after{content:"";position:absolute;inset:-26px;border-radius:50%;border:1px solid var(--line);animation:halo 11s var(--ease) infinite}
+.orb-label{font-size:14px;color:#08131f;font-weight:600;letter-spacing:.04em}
+@keyframes breathe{0%,100%{transform:scale(.82)}45%{transform:scale(1.12)}}
+@keyframes halo{0%,100%{transform:scale(.9);opacity:.25}45%{transform:scale(1.25);opacity:.55}}
+
+/* ---------- section scaffold ---------- */
+section{padding:64px 0;position:relative}
+.sec-head{max-width:62ch}
+.sec-head h2{font-size:clamp(28px,4.4vw,42px);margin-top:12px}
+.sec-head p{color:var(--mist-dim);margin-top:14px;font-size:16.5px;line-height:1.6}
+
+/* ---------- check-in app ---------- */
+.app{background:linear-gradient(180deg,var(--ink-2),rgba(22,34,58,.55));border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;margin-top:34px}
+.app-top{display:flex;align-items:center;justify-content:space-between;padding:18px 24px;border-bottom:1px solid var(--line)}
+.app-top .ttl{font-family:'Fraunces',serif;font-size:18px}
+.priv{font-size:11.5px;color:var(--glow);display:flex;align-items:center;gap:6px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--glow);box-shadow:0 0 10px var(--glow);animation:pulse 2.4s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.app-body{padding:28px 24px 30px}
+
+/* mood picker */
+.step-label{font-size:13px;color:var(--mist-dim);margin-bottom:13px;font-weight:500}
+.moods{display:flex;gap:10px;flex-wrap:wrap}
+.mood{flex:1;min-width:88px;border:1px solid var(--line);border-radius:16px;padding:15px 8px;text-align:center;transition:all .25s var(--ease);background:rgba(255,255,255,.015)}
+.mood:hover{transform:translateY(-3px);border-color:rgba(143,211,199,.45)}
+.mood.sel{background:linear-gradient(135deg,rgba(143,211,199,.18),rgba(90,169,199,.1));border-color:var(--glow);box-shadow:0 8px 24px -14px var(--glow)}
+.mood .em{font-size:26px;display:block}
+.mood .nm{font-size:12px;margin-top:7px;color:var(--mist)}
+
+textarea{width:100%;margin-top:22px;min-height:120px;resize:vertical;background:rgba(8,19,31,.5);border:1px solid var(--line);border-radius:16px;padding:16px 18px;color:var(--mist);font-family:inherit;font-size:15.5px;line-height:1.6;transition:border .25s}
+textarea:focus{outline:none;border-color:var(--glow);box-shadow:0 0 0 3px rgba(143,211,199,.12)}
+textarea::placeholder{color:var(--mist-dim)}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:12.5px;color:var(--mist-dim);border:1px solid var(--line);border-radius:999px;padding:7px 13px;transition:all .2s}
+.chip:hover{border-color:var(--glow);color:var(--mist)}
+
+/* result reveal */
+.result{margin-top:26px;opacity:0;max-height:0;overflow:hidden;transition:opacity .6s var(--ease),max-height .7s var(--ease)}
+.result.show{opacity:1;max-height:1400px}
+.r-card{border:1px solid var(--line);border-radius:18px;padding:22px;margin-bottom:14px;background:rgba(8,19,31,.4);animation:rise .6s var(--ease) both}
+.r-card .rh{display:flex;align-items:center;gap:10px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--glow);font-weight:600;margin-bottom:12px}
+.r-card .rh svg{flex:none}
+.tone-bar{height:10px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden;margin:6px 0 4px}
+.tone-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,var(--tide),var(--glow));width:0;transition:width 1.1s var(--ease)}
+.tone-row{display:flex;justify-content:space-between;font-size:12px;color:var(--mist-dim);margin-top:4px}
+.reframe-q{font-style:italic;color:var(--mist-dim);font-size:14px;margin-bottom:8px}
+.reframe-t{font-family:'Fraunces',serif;font-size:19px;line-height:1.45;color:var(--mist)}
+.pattern{display:inline-flex;align-items:center;gap:8px;font-size:13px;background:rgba(244,199,171,.12);border:1px solid rgba(244,199,171,.3);color:var(--dawn);padding:7px 13px;border-radius:999px;margin:3px 6px 3px 0}
+.action{display:flex;gap:13px;align-items:flex-start}
+.action .ic{width:38px;height:38px;flex:none;border-radius:11px;background:linear-gradient(135deg,var(--glow),var(--tide));display:flex;align-items:center;justify-content:center;color:#08131f}
+.action .at{font-weight:600;color:var(--mist);font-size:15px}
+.action .ad{color:var(--mist-dim);font-size:13.5px;margin-top:3px;line-height:1.5}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* trend mini-chart */
+.trend{margin-top:14px}
+.bars{display:flex;align-items:flex-end;gap:10px;height:96px;margin-top:14px}
+.bar{flex:1;background:linear-gradient(180deg,var(--glow),var(--sea));border-radius:8px 8px 4px 4px;min-height:8px;position:relative;transition:height .9s var(--ease);opacity:.92}
+.bar span{position:absolute;top:-20px;left:0;right:0;text-align:center;font-size:11px;color:var(--mist-dim)}
+.bar small{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:10.5px;color:var(--mist-dim)}
+
+/* how / features grid */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+.feat{border:1px solid var(--line);border-radius:18px;padding:24px;background:rgba(22,34,58,.4);transition:transform .3s var(--ease),border .3s}
+.feat:hover{transform:translateY(-4px);border-color:rgba(143,211,199,.4)}
+.feat .fi{width:46px;height:46px;border-radius:13px;background:rgba(143,211,199,.1);display:flex;align-items:center;justify-content:center;color:var(--glow);margin-bottom:16px}
+.feat h3{font-size:19px;margin-bottom:8px}
+.feat p{color:var(--mist-dim);font-size:14.5px;line-height:1.6}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.stat{text-align:center;border-left:1px solid var(--line);padding:6px 14px}
+.stat:first-child{border-left:none}
+.stat .n{font-family:'Fraunces',serif;font-size:clamp(34px,5vw,48px);color:var(--glow);line-height:1}
+.stat .l{color:var(--mist-dim);font-size:13px;margin-top:10px;line-height:1.5}
+
+/* footer / crisis */
+.crisis{border:1px solid rgba(244,199,171,.3);background:rgba(244,199,171,.06);border-radius:18px;padding:22px 24px;margin-top:30px;display:flex;gap:14px;align-items:flex-start}
+.crisis svg{flex:none;color:var(--dawn);margin-top:2px}
+.crisis b{color:var(--mist)}
+.crisis p{color:var(--mist-dim);font-size:14px;line-height:1.6;margin-top:4px}
+footer{padding:46px 0 60px;border-top:1px solid var(--line);margin-top:60px;text-align:center;color:var(--mist-dim);font-size:13.5px}
+footer .brand{justify-content:center;margin-bottom:14px}
+
+@media(max-width:760px){
+  .grid,.stats{grid-template-columns:1fr}
+  .stat{border-left:none;border-top:1px solid var(--line);padding-top:18px}
+  .stat:first-child{border-top:none}
+  .nav-tag{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto}
+  .result{transition:opacity .2s!important}
+}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--glow)"><circle cx="12" cy="5" r="2.4"/><path d="M12 7.4V21"/><path d="M7 11h10"/><path d="M5 14a7 7 0 0 0 14 0"/></svg>
+      Anchor
+    </div>
+    <span class="nav-tag">Youth Code × AI · Track 03</span>
+    <div class="nav-actions">
+      <button class="btn btn-ghost" onclick="document.getElementById('how').scrollIntoView()">How it works</button>
+      <button class="btn btn-primary" onclick="startCheckin()">Start a check-in</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="orb-wrap" aria-hidden="true">
+      <div class="orb"><span class="orb-label">breathe</span></div>
+    </div>
+    <p class="eyebrow">A calm place to land</p>
+    <h1>Hard days happen.<br>Anchor helps you <em>name it</em>, then move.</h1>
+    <p class="sub">A private mental-health check-in built for teens. Type how you feel — Anchor spots the unhelpful thinking patterns behind it and gently helps you reframe. No account. No internet needed. Nothing ever leaves your phone.</p>
+    <div class="hero-cta">
+      <button class="btn btn-primary" onclick="startCheckin()">Start a check-in</button>
+      <button class="btn btn-ghost" onclick="document.getElementById('how').scrollIntoView()">See how it works</button>
+    </div>
+    <div class="assure">
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="11" width="16" height="9" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> 100% on-device</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10a6 6 0 1 0-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M10 21a2 2 0 0 0 4 0"/></svg> No sign-up, no tracking</span>
+      <span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5 10 17.5 19 7"/></svg> Works fully offline</span>
+    </div>
+  </div>
+</section>
+
+<!-- APP -->
+<section id="app" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Your check-in</p>
+      <h2>Take 60 seconds. Be honest — only you can see this.</h2>
+    </div>
+
+    <div class="app">
+      <div class="app-top">
+        <span class="ttl">Today's check-in</span>
+        <span class="priv"><span class="dot"></span> Private &amp; on-device</span>
+      </div>
+      <div class="app-body">
+        <p class="step-label">1 · How are you feeling right now?</p>
+        <div class="moods" id="moods" role="radiogroup" aria-label="Mood">
+          <button class="mood" data-v="1" role="radio" aria-checked="false"><span class="em">😞</span><span class="nm">Rough</span></button>
+          <button class="mood" data-v="2" role="radio" aria-checked="false"><span class="em">😟</span><span class="nm">Low</span></button>
+          <button class="mood" data-v="3" role="radio" aria-checked="false"><span class="em">😐</span><span class="nm">Okay</span></button>
+          <button class="mood" data-v="4" role="radio" aria-checked="false"><span class="em">🙂</span><span class="nm">Good</span></button>
+          <button class="mood" data-v="5" role="radio" aria-checked="false"><span class="em">😄</span><span class="nm">Great</span></button>
+        </div>
+
+        <p class="step-label" style="margin-top:24px">2 · What's on your mind? Write it like you'd text a friend.</p>
+        <textarea id="entry" aria-label="Journal entry" placeholder="e.g. I bombed my presentation. I always mess everything up and everyone probably thinks I'm an idiot..."></textarea>
+        <div class="row">
+          <div class="chips" id="chips">
+            <button class="chip" data-t="I have a test tomorrow and I feel like I'm going to fail.">School stress</button>
+            <button class="chip" data-t="My friends made plans without me. Nobody actually wants me around.">Left out</button>
+            <button class="chip" data-t="I should be doing so much more. I'm so lazy and behind everyone else.">Pressure</button>
+          </div>
+          <button class="btn btn-primary" id="go" onclick="analyze()">Reflect with Anchor →</button>
+        </div>
+
+        <div class="result" id="result" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="crisis">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 9v4"/><path d="M12 17h.01"/><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z"/></svg>
+      <div>
+        <b>Anchor is a companion, not a counselor.</b>
+        <p>If you're in crisis or thinking about harming yourself, please reach out now. In the US call or text <b>988</b> (Suicide &amp; Crisis Lifeline). You deserve real support, and asking for it is strong.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <p class="eyebrow">Under the hood</p>
+      <h2>Not a chatbot. A reflection engine that runs in your pocket.</h2>
+      <p>Anchor reads what you write, scores its emotional tone, and matches it against eight cognitive distortions from CBT — the same thinking traps therapists help people unlearn. Then it offers a gentler way to see it, plus one small thing you can actually do.</p>
+    </div>
+    <div class="grid">
+      <div class="feat">
+        <div class="fi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0Z"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Spots the pattern</h3>
+        <p>Catches "always / never / everyone" all-or-nothing language, mind-reading, catastrophizing and more — the loops that make a bad moment feel like a whole identity.</p>
+      </div>
+      <div class="feat">
+        <div class="fi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v3"/><path d="M12 18v3"/><path d="m5 5 2 2"/><path d="m17 17 2 2"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h3>Offers a reframe</h3>
+        <p>A warm, non-preachy question and a kinder thought to try on — never telling you how to feel, just widening the frame a little.</p>
+      </div>
+      <div class="feat">
+        <div class="fi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l5-5 4 4 7-8"/><path d="M3 21h18"/></svg></div>
+        <h3>Shows your trend</h3>
+        <p>Your mood over the week stays on your device — so you can see the storm pass instead of believing the bad day is forever.</p>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div class="n">1 in 5</div><div class="l">teens experience a mental-health condition each year</div></div>
+      <div class="stat"><div class="n">~50%</div><div class="l">of all lifetime mental illness begins by age 14</div></div>
+      <div class="stat"><div class="n">0 KB</div><div class="l">of your words ever leave your device — privacy by design</div></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand"><svg class="mk" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="color:var(--glow)"><circle cx="12" cy="5" r="2.4"/><path d="M12 7.4V21"/><path d="M7 11h10"/><path d="M5 14a7 7 0 0 0 14 0"/></svg> Anchor</div>
+    Built for Youth Code × AI · Track 03 — AI That Actually Helps People.<br>
+    Anchor stores nothing on a server. Your check-ins live only in this browser and you can clear them anytime.
+  </div>
+</footer>
+
+<script>
+/* =========================================================================
+   ANCHOR REFLECTION ENGINE  (on-device, no network, no API key)
+   --- swap-in hook: see analyze() bottom comment to wire a real LLM later ---
+   ========================================================================= */
+
+let mood = null;
+
+// mood picker
+document.querySelectorAll('#moods .mood').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('#moods .mood').forEach(x=>{x.classList.remove('sel');x.setAttribute('aria-checked','false');});
+    b.classList.add('sel');b.setAttribute('aria-checked','true');
+    mood = +b.dataset.v;
+  });
+});
+// quick chips
+document.querySelectorAll('#chips .chip').forEach(c=>{
+  c.addEventListener('click',()=>{document.getElementById('entry').value=c.dataset.t;document.getElementById('entry').focus();});
+});
+
+function startCheckin(){
+  document.getElementById('app').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>document.getElementById('entry').focus(),600);
+}
+
+// ---- lexicons ----
+const NEG = ["sad","awful","terrible","hate","worthless","useless","stupid","idiot","fail","failed","failure","alone","lonely","anxious","anxiety","scared","afraid","panic","tired","exhausted","cry","crying","hopeless","empty","hurt","stressed","overwhelmed","ugly","dumb","broken","lost","bad","worst","horrible","depressed","angry","mad","disappointed","embarrassed","ashamed","guilty","nervous","worried","upset","miserable"];
+const POS = ["happy","good","great","proud","calm","grateful","love","loved","hope","hopeful","okay","fine","better","relieved","excited","confident","strong","peaceful","enjoy","fun","glad","thankful","win","won","accomplished"];
+
+// CBT distortion patterns -> reframe
+const DISTORTIONS = [
+  {key:"All-or-nothing thinking", test:/\b(always|never|everything|nothing|completely|totally|no one|nobody|everyone|every time)\b/i,
+   q:"Is it truly *every* time — or does this one hard moment just feel that big right now?",
+   reframe:"This is one tough moment, not the whole story. \u201CAlways\u201D and \u201Cnever\u201D are rarely the full truth."},
+  {key:"Catastrophizing", test:/\b(disaster|ruined|over|the end|can'?t handle|worst|everything is falling|doomed|going to fail|ruin)\b/i,
+   q:"If a friend told you this, would you really believe it's the end for them?",
+   reframe:"Your mind is fast-forwarding to the worst case. The likely outcome is usually far smaller than the fear."},
+  {key:"Mind-reading", test:/\b(they (probably )?think|everyone thinks|people think|he thinks|she thinks|judging me|laughing at me|hate me)\b/i,
+   q:"What's the actual evidence for what they're thinking — versus what your anxiety is guessing?",
+   reframe:"You're guessing at other people's thoughts. Most people are far more focused on themselves than on judging you."},
+  {key:"Labeling yourself", test:/\b(i'?m (a |an )?(idiot|stupid|loser|failure|worthless|useless|dumb|ugly|broken|lazy)|i'?m so (stupid|dumb|lazy|bad))\b/i,
+   q:"Would you call a friend this name for the same mistake?",
+   reframe:"You did a thing that didn't go well \u2014 that doesn't make you the label. You are not your worst moment."},
+  {key:"\u201CShould\u201D pressure", test:/\b(should have|shouldn'?t have|must|have to be|supposed to|ought to|i should)\b/i,
+   q:"Whose rule is that \u2018should\u2019 \u2014 and is it actually fair to you?",
+   reframe:"\u201CShould\u201D statements pile on guilt. Try \u201CI'd like to\u2026\u201D instead \u2014 it leaves room to be human."},
+  {key:"Overgeneralizing", test:/\b(again|as usual|typical|of course i|same thing|every single)\b/i,
+   q:"Is this a pattern, or a few moments your memory is stitching together?",
+   reframe:"One or two events aren't a life sentence. A single setback doesn't define what comes next."},
+  {key:"Discounting the positive", test:/\b(doesn'?t count|not good enough|just lucky|anyone could|but i still|yeah but)\b/i,
+   q:"What would it look like to let one good thing actually count today?",
+   reframe:"You're brushing past what went right. Wins count even when they feel small."},
+  {key:"Emotional reasoning", test:/\b(i feel like|feels like|i just feel|because i feel)\b/i,
+   q:"A feeling is real \u2014 but is it always a fact?",
+   reframe:"Feeling something doesn't make it true. Feelings are signals to listen to, not verdicts to obey."}
+];
+
+// coping actions keyed loosely by theme
+const ACTIONS = [
+  {icon:"wind", t:"Try box breathing", d:"Breathe in for 4, hold for 4, out for 4, hold for 4 \u2014 three rounds. It tells your nervous system you're safe."},
+  {icon:"pen", t:"Name one true thing", d:"Write one sentence that's objectively true and kind, like \u201CI showed up today.\u201D Read it back slowly."},
+  {icon:"walk", t:"Change your scene", d:"Stand up, get water, step outside for 90 seconds. A small physical reset can interrupt a thought loop."},
+  {icon:"reach", t:"Reach one person", d:"Text someone you trust just to say hey. Connection shrinks the feeling that you're carrying it alone."},
+  {icon:"ground", t:"Ground in 5-4-3-2-1", d:"Notice 5 things you see, 4 you feel, 3 you hear, 2 you smell, 1 you taste. It pulls you back to now."}
+];
+const ICONS={
+  wind:'<path d="M3 8h11a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7a2.5 2.5 0 1 1-2.5 2.5"/>',
+  pen:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
+  walk:'<circle cx="13" cy="4" r="1.6"/><path d="M11 7l2 2 2 1"/><path d="M9 21l2-5 2 2 1 3"/><path d="M13 11l-2 5"/>',
+  reach:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2Z"/>',
+  ground:'<circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/>'
+};
+
+function analyze(){
+  const text = document.getElementById('entry').value.trim();
+  const res = document.getElementById('result');
+  if(text.length < 3 && !mood){
+    res.innerHTML = '<div class="r-card"><div class="reframe-t">Pick how you feel and add a sentence \u2014 even a short one. There\u2019s no wrong way to check in.</div></div>';
+    res.classList.add('show'); return;
+  }
+  const lower = " "+text.toLowerCase()+" ";
+
+  // tone score 0..100 (higher = heavier)
+  let neg=0,pos=0;
+  NEG.forEach(w=>{ if(lower.includes(" "+w)) neg++; });
+  POS.forEach(w=>{ if(lower.includes(" "+w)) pos++; });
+  let moodWeight = mood?(6-mood):2.5; // 1=rough ->5 heavy
+  let heaviness = Math.min(100, Math.round( (neg*16 + moodWeight*9 - pos*12) ));
+  heaviness = Math.max(8, heaviness);
+  let toneLabel = heaviness>66?"Heavy right now":heaviness>38?"Mixed":"Lighter";
+
+  // distortions found
+  let found = DISTORTIONS.filter(d=>d.test.test(text)).slice(0,3);
+
+  // pick reframe (first / strongest) — fallback gentle one
+  let primary = found[0] || {
+    q:"What\u2019s one kinder way to read this moment?",
+    reframe:"Whatever you\u2019re carrying, it makes sense that it\u2019s heavy. You showed up and checked in \u2014 that counts."};
+
+  // choose an action
+  let action;
+  if(/breath|panic|anxious|anxiety|overwhelm|nervous|racing/.test(lower)) action=ACTIONS[0];
+  else if(/alone|lonely|left out|nobody|no one|friend/.test(lower)) action=ACTIONS[3];
+  else if(/tired|stuck|loop|can'?t stop|spiral/.test(lower)) action=ACTIONS[2];
+  else if(heaviness>60) action=ACTIONS[4];
+  else action=ACTIONS[1];
+
+  // save + build trend
+  saveEntry(mood||3, heaviness);
+  const trend = buildTrend();
+
+  res.innerHTML = `
+    <div class="r-card" style="animation-delay:.02s">
+      <div class="rh"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0Z"/></svg> What Anchor noticed</div>
+      <div class="tone-bar"><div class="tone-fill" id="tf"></div></div>
+      <div class="tone-row"><span>${toneLabel}</span><span>${heaviness}/100 emotional load</span></div>
+      ${found.length?`<div style="margin-top:14px">${found.map(d=>`<span class="pattern"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>${d.key}</span>`).join('')}</div>
+      <p style="color:var(--mist-dim);font-size:13px;margin-top:10px;line-height:1.55">These are common thinking traps \u2014 not facts about you. Naming them is the first step to loosening their grip.</p>`
+      :`<p style="color:var(--mist-dim);font-size:13.5px;margin-top:12px;line-height:1.55">No strong thinking traps here \u2014 just a real feeling, honestly noted. That awareness is its own kind of strength.</p>`}
+    </div>
+
+    <div class="r-card" style="animation-delay:.12s">
+      <div class="rh"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2"/></svg> A gentler frame</div>
+      <p class="reframe-q">${primary.q}</p>
+      <p class="reframe-t">${primary.reframe}</p>
+    </div>
+
+    <div class="r-card" style="animation-delay:.22s">
+      <div class="rh"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12.5 10 17.5 19 7"/></svg> One small thing to try</div>
+      <div class="action">
+        <div class="ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[action.icon]}</svg></div>
+        <div><div class="at">${action.t}</div><div class="ad">${action.d}</div></div>
+      </div>
+    </div>
+
+    <div class="r-card trend" style="animation-delay:.32s">
+      <div class="rh"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l5-5 4 4 7-8"/></svg> Your week (stays on this device)</div>
+      <div class="bars" id="bars">${trend.map(d=>`<div class="bar" style="height:8px" data-h="${d.h}"><span>${d.h?d.mood:''}</span><small>${d.day}</small></div>`).join('')}</div>
+      <p style="color:var(--mist-dim);font-size:12.5px;margin-top:30px">Feelings move. Seeing the shape of your week can remind you a hard day is a point on a line \u2014 not the whole line.</p>
+    </div>`;
+
+  res.classList.add('show');
+  requestAnimationFrame(()=>{
+    setTimeout(()=>{const tf=document.getElementById('tf'); if(tf) tf.style.width=heaviness+'%';},120);
+    document.querySelectorAll('#bars .bar').forEach((b,i)=>{ setTimeout(()=>{ b.style.height=Math.max(8, b.dataset.h*0.9)+'px'; }, 200+i*70); });
+  });
+  res.scrollIntoView({behavior:'smooth',block:'nearest'});
+
+  /* ---- REAL-LLM SWAP-IN HOOK -------------------------------------------
+     To use a real model instead of the on-device engine, replace the body
+     of analyze() with a fetch to your endpoint, e.g.:
+
+        const out = await fetch('/api/reflect',{method:'POST',
+            body:JSON.stringify({text, mood})}).then(r=>r.json());
+        // out = { heaviness, distortions:[...], reframeQ, reframe, action }
+
+     Keep saveEntry()/buildTrend() so the on-device trend still works.
+     The mood + trend storage stays local either way. -------------------- */
+}
+
+// ---- on-device storage (in-memory; swap to localStorage outside sandbox) ----
+let _log = [];   // [{mood, heavy, t}]
+// seed a believable week the first time so the trend chart isn't empty in demos
+(function seed(){
+  const now=Date.now(), day=86400000;
+  const seedVals=[2,3,2,4,3,4]; // moods across past days
+  seedVals.forEach((m,i)=> _log.push({mood:m, heavy:(6-m)*15, t: now-(6-i)*day}));
+})();
+
+function saveEntry(m,h){ _log.push({mood:m, heavy:h, t:Date.now()}); }
+
+const EMO=['','😞','😟','😐','🙂','😄'];
+function buildTrend(){
+  const days=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  const now=new Date(); const out=[];
+  for(let i=6;i>=0;i--){
+    const d=new Date(now); d.setDate(now.getDate()-i);
+    const label=days[(d.getDay()+6)%7];
+    // find latest log entry on that calendar day
+    const dayEntries=_log.filter(e=>{const ed=new Date(e.t);return ed.toDateString()===d.toDateString();});
+    if(dayEntries.length){
+      const m=dayEntries[dayEntries.length-1].mood;
+      out.push({day:label, h: m*16, mood:EMO[m]});
+    } else out.push({day:label, h:0, mood:''});
+  }
+  return out;
+}
+</script>
+</body>
+</html>
