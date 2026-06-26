@@ -5,6 +5,30 @@ Type how you feel — Anchor spots the unhelpful thinking patterns behind it, ge
 
 > Built for **Youth Code × AI — Track 03: AI That Actually Helps People**
 
+### 🔗 [**Try the Live Demo →**](https://shree-aru.github.io/Anchor/)
+
+---
+
+## 📸 Screenshots
+
+### Hero — Breathing Orb & Landing
+![Hero](screenshots/01_hero_landing.png)
+
+### Check-in Interface — Mood + Journal Entry
+![Check-in](screenshots/02_checkin_interface.png)
+
+### CBT Analysis — Detected Thinking Patterns & Reframe
+![CBT Analysis - School Stress](screenshots/03_cbt_analysis_school_stress.png)
+
+### Alternative Scenario — "Left Out" Analysis
+![CBT Analysis - Left Out](screenshots/04_cbt_analysis_left_out.png)
+
+### How It Works — Features & Impact Stats
+![Features](screenshots/05_how_it_works_features.png)
+
+### Stats & Footer
+![Stats](screenshots/06_stats_and_footer.png)
+
 ---
 
 ## 🌊 The problem
